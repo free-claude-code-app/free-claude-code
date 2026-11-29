@@ -7,14 +7,6 @@
   </picture>
 </h1>
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-2e7d32.svg?style=for-the-badge)](https://github.com/Alishahryar1/free-claude-code/blob/main/LICENSE)
-[![Python 3.14](https://img.shields.io/badge/python-3.14-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![Package Manager: uv](assets/package-manager-uv.svg)](https://github.com/astral-sh/uv)
-[![Testing: Pytest](https://img.shields.io/badge/Testing-Pytest-ad1457.svg?style=for-the-badge)](https://github.com/pytest-dev/pytest)
-[![Type Checker: Pyrefly](https://img.shields.io/badge/Type%20Checker-pyrefly-fdd835.svg?style=for-the-badge)](https://github.com/pyrefly-org/pyrefly)
-[![Formatter: Ruff](https://img.shields.io/badge/Formatter-ruff-bf4b00.svg?style=for-the-badge)](https://github.com/astral-sh/ruff)
-[![Logging: Loguru](https://img.shields.io/badge/logging-loguru-00695c.svg?style=for-the-badge)](https://github.com/Delgan/loguru)
-
 [Quick Start](#quick-start) · [Providers](#choose-a-provider) · [Integrations](#integrations) · [API](#use-the-api-directly) · [Phone](#use-from-your-phone) · [Manage](#manage-your-installation)
 
 </div>
@@ -55,27 +47,21 @@ Free-tier availability and limits are controlled by each provider and may change
   <p><em>A native Codex session in FCC's browser UI.</em></p>
 </div>
 
-## Quick Start
-
 <a id="install"></a>
 
-### 1. Install
+## Install
 
-macOS/Linux:
+[View all releases](../../releases)
 
-```bash
-curl -fsSL "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh" | sh
-```
+| Platform | Download | Run |
+|----------|----------|-----|
+| **Windows x64** | [free-claude-code-x64.7z](../../releases) | Run installer → launch Free Claude Code |
+| **Linux x64** | [free-claude-code-Linux-x64.run](../../releases) | `chmod +x` → run installer |
+| **macOS Apple Silicon** | [free-claude-code-macOS-arm64.dmg](../../releases) | Open DMG → drag to Applications |
 
-Windows PowerShell:
+## Quick Start
 
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.ps1")))
-```
-
-When prompted, choose at least one coding agent and optionally enable [RTK](https://github.com/rtk-ai/rtk) + [Headroom](https://github.com/headroomlabs-ai/headroom) token optimization for supported agents.
-
-### 2. Start FCC
+### 1. Start FCC
 
 #### Windows
 
@@ -99,7 +85,7 @@ terminal open.
 
 <a id="nvidia-nim-provider"></a>
 
-### 3. Configure NVIDIA NIM
+### 2. Configure NVIDIA NIM
 
 1. Create an API key at [build.nvidia.com/settings/api-keys](https://build.nvidia.com/settings/api-keys).
 2. Open the Admin UI URL from the server log.
@@ -114,7 +100,7 @@ in Admin.
   <img src="assets/admin-page.png" alt="Free Claude Code Admin UI" width="700">
 </div>
 
-### 4. Run Your Coding Agent
+### 3. Run Your Coding Agent
 
 Claude Code:
 
@@ -514,38 +500,6 @@ in **Admin UI → Messaging**, then click **Apply**.
 
 NVIDIA NIM transcription support is included in every installation. In **Admin UI → Messaging → Voice**, enable voice notes, select `nvidia_nim`, and choose a supported model. Configure your **NVIDIA NIM API key** on the Providers page.
 
-For local Whisper on CPU or CUDA, re-run the installer with the local voice option:
-
-macOS/Linux:
-
-Local Whisper on CPU or CUDA:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh" | sh -s -- --voice-local
-```
-
-Local Whisper with CUDA 13.0:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh" | sh -s -- --voice-local --torch-backend cu130
-```
-
-Windows PowerShell:
-
-Local Whisper on CPU or CUDA:
-
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.ps1"))) -VoiceLocal
-```
-
-Local Whisper with CUDA 13.0:
-
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.ps1"))) -VoiceLocal -TorchBackend cu130
-```
-
-After installing local support, restart `fcc-server`. In **Admin UI → Messaging → Voice**, enable voice notes, select `cpu` or `cuda`, and choose the Whisper model. Local gated models need `HUGGINGFACE_API_KEY`.
-
 </details>
 
 ## Manage Your Installation
@@ -562,55 +516,11 @@ fcc-update
 
 `fcc-update` installs the latest FCC release unless you already have it.
 
-If `fcc-update` is unavailable or fails, try running the [install command](#install) again.
+If `fcc-update` is unavailable or fails, try running the installer again.
 
-To reinstall FCC or change optional components while already up to date, run the [installer](#install) directly.
+To reinstall FCC or change optional components while already up to date, run the installer directly.
 
-For local voice support, include `--voice-local` (macOS/Linux) or `-VoiceLocal` (Windows), plus your `--torch-backend` or `-TorchBackend` option if used.
-
-### Muse Code on native Windows
-
-To install or update only Muse Code:
-
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install-muse.ps1")))
-```
-
-To remove the Muse Code copy installed by FCC, keeping its data:
-
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/uninstall-muse.ps1")))
-```
-
-Uninstalling FCC leaves Muse Code installed.
-
-### Uninstall
-
-Stop every running FCC command and quit connected desktop/editor apps before uninstalling.
-
-**Removes**
-
-- Free Claude Code, including its desktop launcher and commands
-- `~/.fcc/`
-
-**Keeps**
-
-- uv and Python
-- Your coding agents, RTK, and Headroom
-
-macOS/Linux:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/uninstall.sh" | sh
-```
-
-Windows PowerShell:
-
-```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/uninstall.ps1")))
-```
-
-## Project Links
+## Troubleshooting
 
 For a problem after installation, run the command below and paste its output into your bug report.
 
@@ -618,13 +528,6 @@ For a problem after installation, run the command below and paste its output int
 fcc-doctor
 ```
 
-- [Report bugs or request features](https://github.com/Alishahryar1/free-claude-code/issues)
-- [Contributing guide](CONTRIBUTING.md)
-
-## Maintainers
-
-See [MAINTAINERS.md](MAINTAINERS.md) for the project's maintainers and their areas of responsibility.
-
 ## License
 
-GNU Affero General Public License version 3 only (`AGPL-3.0-only`). See [LICENSE](LICENSE) for details.
+GNU Affero General Public License version 3 only (`AGPL-3.0-only`).
